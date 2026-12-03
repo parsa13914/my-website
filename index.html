@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وب‌سایت من</title>
+<style>
+body {
+  margin: 0;
+  font-family: Tahoma, sans-serif;
+  background: #f5f4fa;
+  color: #22213b;
+}
+header {
+  background: white;
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { color: #7055df; font-size: 23px; font-weight: bold; }
+nav a {
+  text-decoration: none;
+  color: #555;
+  margin: 8px;
+}
+.hero {
+  background: linear-gradient(135deg,#211b48,#755ce5);
+  color: white;
+  text-align: center;
+  padding: 100px 20px;
+}
+.hero h1 { font-size: 38px; }
+.hero p { line-height: 2; }
+button {
+  background: white;
+  color: #7055df;
+  border: 0;
+  padding: 14px 25px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.section { padding: 60px 20px; text-align: center; }
+.cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 14px;
+  width: 200px;
+}
+footer {
+  background: #211b48;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">MY WEBSITE</div>
+  <nav>
+    <a href="#home">خانه</a>
+    <a href="#about">درباره ما</a>
+    <a href="#services">امکانات</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>به دنیای جدید خوش آمدی</h1>
+  <p>اینجا شروع یک مسیر بزرگ است.</p>
+  <button onclick="alert('به سایت خوش آمدی!')">شروع کنیم</button>
+</section>
+
+<section class="section" id="about">
+  <h2>درباره سایت</h2>
+  <p>این سایت به‌زودی امکانات جذاب‌تری خواهد داشت.</p>
+</section>
+
+<section class="section" id="services">
+  <h2>بخش‌های سایت</h2>
+  <div class="cards">
+    <div class="card"><h3>بخش اول</h3><p>محتوای اختصاصی</p></div>
+    <div class="card"><h3>بخش دوم</h3><p>امکانات جدید</p></div>
+    <div class="card"><h3>بخش سوم</h3><p>مطالب ویژه</p></div>
+  </div>
+</section>
+
+<footer>تمام حقوق محفوظ است.</footer>
+
+</body>
+</html>
