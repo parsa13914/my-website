@@ -2,98 +2,157 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>وب‌سایت من</title>
-<style>
-body {
-  margin: 0;
-  font-family: Tahoma, sans-serif;
-  background: #f5f4fa;
-  color: #22213b;
-}
-header {
-  background: white;
-  padding: 22px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.logo { color: #7055df; font-size: 23px; font-weight: bold; }
-nav a {
-  text-decoration: none;
-  color: #555;
-  margin: 8px;
-}
-.hero {
-  background: linear-gradient(135deg,#211b48,#755ce5);
-  color: white;
-  text-align: center;
-  padding: 100px 20px;
-}
-.hero h1 { font-size: 38px; }
-.hero p { line-height: 2; }
-button {
-  background: white;
-  color: #7055df;
-  border: 0;
-  padding: 14px 25px;
-  border-radius: 9px;
-  cursor: pointer;
-}
-.section { padding: 60px 20px; text-align: center; }
-.cards {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-.card {
-  background: white;
-  padding: 30px;
-  border-radius: 14px;
-  width: 200px;
-}
-footer {
-  background: #211b48;
-  color: white;
-  text-align: center;
-  padding: 25px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="فوتبال مدیا؛ رسانه اخبار فوتبال ایران و جهان">
+  <title>فوتبال مدیا | رسانه فوتبال ایران و جهان</title>
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<header>
-  <div class="logo">MY WEBSITE</div>
-  <nav>
-    <a href="#home">خانه</a>
-    <a href="#about">درباره ما</a>
-    <a href="#services">امکانات</a>
+<header class="header">
+  <div class="topbar container">
+    <a class="logo" href="#">
+      فوتبال<span>مدیا</span>
+      <small>نبض فوتبال ایران و جهان</small>
+    </a>
+
+    <div class="search-box">
+      <input id="searchInput" type="search" placeholder="جست‌وجوی اخبار...">
+      <button id="searchButton">جست‌وجو</button>
+    </div>
+  </div>
+
+  <nav class="navigation">
+    <div class="container nav-links">
+      <a href="#">صفحه اصلی</a>
+      <a href="#iran">فوتبال ایران</a>
+      <a href="#world">فوتبال جهان</a>
+      <a href="#transfers">نقل‌وانتقالات</a>
+      <a href="#results">نتایج مسابقات</a>
+      <a href="#about">درباره ما</a>
+    </div>
   </nav>
 </header>
 
-<section class="hero" id="home">
-  <h1>به دنیای جدید خوش آمدی</h1>
-  <p>اینجا شروع یک مسیر بزرگ است.</p>
-  <button onclick="alert('به سایت خوش آمدی!')">شروع کنیم</button>
-</section>
+<main class="container">
 
-<section class="section" id="about">
-  <h2>درباره سایت</h2>
-  <p>این سایت به‌زودی امکانات جذاب‌تری خواهد داشت.</p>
-</section>
+  <section class="breaking-news">
+    <strong>آخرین اخبار</strong>
+    <span>به فوتبال مدیا خوش آمدید؛ همراه همیشگی دنیای فوتبال</span>
+  </section>
 
-<section class="section" id="services">
-  <h2>بخش‌های سایت</h2>
-  <div class="cards">
-    <div class="card"><h3>بخش اول</h3><p>محتوای اختصاصی</p></div>
-    <div class="card"><h3>بخش دوم</h3><p>امکانات جدید</p></div>
-    <div class="card"><h3>بخش سوم</h3><p>مطالب ویژه</p></div>
-  </div>
-</section>
+  <section class="hero">
+    <article class="hero-main">
+      <span class="gold-label">ویژه فوتبال</span>
+      <h1>اینجا دنیای فوتبال زنده است!</h1>
+      <p>
+        تازه‌ترین اخبار، تحلیل‌ها، نقل‌وانتقالات و اتفاقات
+        فوتبال ایران و جهان را دنبال کنید.
+      </p>
+      <a href="#news" class="gold-button">مشاهده آخرین اخبار</a>
+    </article>
 
-<footer>تمام حقوق محفوظ است.</footer>
+    <div class="hero-side">
+      <article class="side-card">
+        <span>فوتبال ایران</span>
+        <h3>جدیدترین اتفاقات لیگ برتر ایران</h3>
+      </article>
+      <article class="side-card">
+        <span>فوتبال جهان</span>
+        <h3>اخبار تیم‌های بزرگ فوتبال اروپا</h3>
+      </article>
+      <article class="side-card">
+        <span>نقل‌وانتقالات</span>
+        <h3>آخرین اخبار بازار نقل‌وانتقالات</h3>
+      </article>
+    </div>
+  </section>
 
+  <section id="results" class="section">
+    <div class="section-heading">
+      <h2>نتایج مسابقات</h2>
+      <span>اطلاعات نمونه</span>
+    </div>
+
+    <div class="results-grid">
+      <article class="result-card">
+        <h3>تیم میزبان - تیم مهمان</h3>
+        <strong> - : - </strong>
+        <p>مسابقه در انتظار ثبت اطلاعات</p>
+      </article>
+      <article class="result-card">
+        <h3>تیم میزبان - تیم مهمان</h3>
+        <strong> - : - </strong>
+        <p>مسابقه در انتظار ثبت اطلاعات</p>
+      </article>
+      <article class="result-card">
+        <h3>تیم میزبان - تیم مهمان</h3>
+        <strong> - : - </strong>
+        <p>مسابقه در انتظار ثبت اطلاعات</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="news" class="section">
+    <div class="section-heading">
+      <h2>آخرین اخبار فوتبال</h2>
+      <span>خبرهای رسانه</span>
+    </div>
+
+    <div class="news-grid">
+
+      <article class="news-card" id="iran">
+        <div class="news-image">⚽</div>
+        <div class="news-content">
+          <span class="category">فوتبال ایران</span>
+          <h3>جدیدترین اخبار لیگ برتر ایران</h3>
+          <p>در این قسمت خبرهای مهم فوتبال ایران منتشر خواهد شد.</p>
+          <span class="date">خبر نمونه</span>
+        </div>
+      </article>
+
+      <article class="news-card" id="world">
+        <div class="news-image">🌍</div>
+        <div class="news-content">
+          <span class="category">فوتبال جهان</span>
+          <h3>اتفاقات مهم فوتبال اروپا</h3>
+          <p>اخبار و گزارش‌های مسابقات و باشگاه‌های بزرگ جهان.</p>
+          <span class="date">خبر نمونه</span>
+        </div>
+      </article>
+
+      <article class="news-card" id="transfers">
+        <div class="news-image">⭐</div>
+        <div class="news-content">
+          <span class="category">نقل‌وانتقالات</span>
+          <h3>آخرین اخبار بازار نقل‌وانتقالات</h3>
+          <p>خبرهای مربوط به جابه‌جایی بازیکنان و قراردادها.</p>
+          <span class="date">خبر نمونه</span>
+        </div>
+      </article>
+
+    </div>
+    <p id="noResults" hidden>خبری با این عنوان پیدا نشد.</p>
+  </section>
+
+  <section id="about" class="section about">
+    <h2>درباره فوتبال مدیا</h2>
+    <p>
+      فوتبال مدیا رسانه‌ای با هدف پوشش حرفه‌ای فوتبال ایران و جهان است.
+      اخبار، تحلیل‌ها، مسابقات و نقل‌وانتقالات را در اینجا دنبال کنید.
+    </p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <h2>فوتبال<span>مدیا</span></h2>
+  <p>رسانه فوتبال ایران و جهان</p>
+  <p>تمام حقوق این وب‌سایت محفوظ است.</p>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>
