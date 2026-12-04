@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>پنل مدیریت | فوتبال مدیا</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#071b16;color:#eafff1;font-family:Tahoma,Arial,sans-serif}
+header{padding:22px;background:#0b2920;border-bottom:1px solid #176a48}
+header h1{margin:0;color:#63e99b;font-size:23px}
+header p{color:#a9cdb8;font-size:13px}
+.container{max-width:1100px;margin:25px auto;padding:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs button,.action{background:#123b2b;color:#dffff0;border:1px solid #287b51;padding:12px 16px;border-radius:9px;cursor:pointer}
+.tabs button.active,.action.primary{background:#16834f;color:white}
+.panel{background:#0b2920;border:1px solid #176a48;border-radius:14px;padding:22px}
+.panel h2{color:#63e99b;margin-top:0}
+label{display:block;margin:14px 0 7px;font-size:13px}
+input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid #286347;background:#071b16;color:white;font:inherit;outline:none}
+textarea{min-height:100px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.action{font-size:14px}
+.list{margin-top:25px}
+.item{background:#102f23;border:1px solid #245c40;padding:13px;border-radius:9px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.item small{color:#a9cdb8}
+.item button{background:#562626;color:white;border:0;padding:8px 12px;border-radius:7px;cursor:pointer}
+.output{width:100%;min-height:150px;margin-top:15px;direction:ltr;text-align:left;font-family:monospace}
+.note{color:#b8d8c5;background:#102f23;padding:13px;border-radius:8px;font-size:13px;line-height:2;margin-top:20px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.panel{padding:15px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>فوتبال مدیا | پنل مدیریت</h1>
+<p>مدیریت اخبار، مسابقات و آمار فوتبال</p>
+</header>
+
+<main class="container">
+<div class="tabs">
+<button class="active" data-tab="news">اخبار</button>
+<button data-tab="results">نتایج</button>
+<button data-tab="fixtures">برنامه بازی‌ها</button>
+<button data-tab="standings">جدول لیگ</button>
+<button data-tab="scorers">گلزنان و پاسورها</button>
+</div>
+
+<section class="panel">
+<h2 id="formTitle">ثبت خبر جدید</h2>
+<form id="dataForm">
+<div id="fields"></div>
+<div class="actions">
+<button class="action primary" type="submit">ثبت اطلاعات</button>
+<button class="action" type="button" id="exportBtn">ساخت خروجی JSON</button>
+</div>
+</form>
+
+<div class="list">
+<h2>اطلاعات ثبت‌شده</h2>
+<div id="items"></div>
+</div>
+
+<label for="output">خروجی اطلاعات</label>
+<textarea id="output" class="output" readonly placeholder="خروجی JSON اینجا نمایش داده می‌شود"></textarea>
+<div class="actions">
+<button class="action" id="copyBtn" type="button">کپی خروجی</button>
+<button class="action primary" id="downloadBtn" type="button">دریافت فایل JSON</button>
+</div>
+
+<div class="note">
+اطلاعات این پنل فعلاً فقط در مرورگر همین دستگاه ذخیره می‌شود.
+برای انتشار در سایت، فایل JSON را باید در مخزن GitHub به‌روزرسانی کنی.
+این پنل هنوز به GitHub متصل نیست و ورود امن مدیر ندارد.
+</div>
+</section>
+</main>
+
+<script>
+const configs={
+news:{
+title:"ثبت خبر جدید",file:"news.json",
+fields:[
+["title","عنوان خبر"],
+["category","دسته‌بندی","select",["فوتبال ایران","فوتبال جهان","نقل‌وانتقالات"]],
+["summary","خلاصه خبر"],
+["image","آدرس عکس"],
+["date","تاریخ انتشار"],
+["content","متن کامل خبر","textarea"]
+]},
+results:{
+title:"ثبت نتیجه مسابقه",file:"results.json",
+fields:[
+["home","تیم میزبان"],["away","تیم مهمان"],
+["homeScore","گل میزبان","number"],["awayScore","گل مهمان","number"],
+["competition","نام رقابت"],["date","تاریخ مسابقه"]
+]},
+fixtures:{
+title:"ثبت برنامه بازی",file:"fixtures.json",
+fields:[
+["home","تیم میزبان"],["away","تیم مهمان"],
+["competition","نام رقابت"],["date","تاریخ مسابقه"],
+["time","ساعت مسابقه"],["stadium","ورزشگاه"]
+]},
+standings:{
+title:"ثبت اطلاعات جدول لیگ",file:"standings.json",
+fields:[
+["team","نام تیم"],["played","بازی","number"],
+["won","برد","number"],["drawn","مساوی","number"],
+["lost","باخت","number"],["goalsFor","گل زده","number"],
+["goalsAgainst","گل خورده","number"],["points","امتیاز","number"]
+]},
+scorers:{
+title:"ثبت گلزنان و پاسورها",file:"scorers.json",
+fields:[
+["player","نام بازیکن"],["team","نام تیم"],
+["goals","تعداد گل","number"],["assists","تعداد پاس گل","number"]
+]}
+};
+
+let current="news";
+let data={};
+let editingIndex=null;
+
+Object.keys(configs).forEach(key=>{
+try{data[key]=JSON.parse(localStorage.getItem("fm_"+key))||[]}
+catch{data[key]=[]}
+});
+
+const fieldsBox=document.getElementById("fields");
+const form=document.getElementById("dataForm");
+const itemsBox=document.getElementById("items");
+const output=document.getElementById("output");
+
+function save(){
+localStorage.setItem("fm_"+current,JSON.stringify(data[current]));
+}
+
+function makeField(field){
+const [name,label,type,options]=field;
+const wrap=document.createElement("div");
+const caption=document.createElement("label");
+caption.textContent=label;
+caption.htmlFor="field_"+name;
+wrap.appendChild(caption);
+let input;
+
+if(type==="select"){
+input=document.createElement("select");
+options.forEach(option=>{
+const o=document.createElement("option");
+o.value=option;o.textContent=option;input.appendChild(o);
+});
+}else if(type==="textarea"){
+input=document.createElement("textarea");
+}else{
+input=document.createElement("input");
+input.type=type==="number"?"number":"text";
+if(type==="number"){input.min="0";input.step="1";}
+}
+
+input.id="field_"+name;
+input.name=name;
+input.required=true;
+wrap.appendChild(input);
+return wrap;
+}
+
+function render(){
+fieldsBox.innerHTML="";
+document.getElementById("formTitle").textContent=configs[current].title;
+const grid=document.createElement("div");
+grid.className="grid";
+configs[current].fields.forEach(field=>grid.appendChild(makeField(field)));
+fieldsBox.appendChild(grid);
+editingIndex=null;
+form.reset();
+renderItems();
+output.value="";
+}
+
+function getTitle(item){
+return item.title || [item.home,item.away].filter(Boolean).join(" - ") || item.team || item.player || "اطلاعات";
+}
+
+function renderItems(){
+itemsBox.innerHTML="";
+data[current].forEach((item,index)=>{
+const row=document.createElement("div");
+row.className="item";
+const info=document.createElement("div");
+const title=document.createElement("strong");
+title.textContent=getTitle(item);
+const small=document.createElement("small");
+small.textContent=" — "+(item.category||item.date||item.competition||"");
+info.append(title,small);
+
+const controls=document.createElement("div");
+const edit=document.createElement("button");
+edit.textContent="ویرایش";
+edit.style.background="#176a48";
+edit.type="button";
+edit.onclick=()=>editItem(index);
+
+const remove=document.createElement("button");
+remove.textContent="حذف";
+remove.type="button";
+remove.onclick=()=>{
+if(confirm("این اطلاعات حذف شود؟")){
+data[current].splice(index,1);
+save();renderItems();
+}
+};
+controls.append(edit,remove);
+controls.style.display="flex";
+controls.style.gap="7px";
+row.append(info,controls);
+itemsBox.appendChild(row);
+});
+if(data[current].length===0)itemsBox.textContent="هنوز اطلاعاتی ثبت نشده است.";
+}
+
+function editItem(index){
+const item=data[current][index];
+configs[current].fields.forEach(field=>{
+document.getElementById("field_"+field[0]).value=item[field[0]]??"";
+});
+editingIndex=index;
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+form.addEventListener("submit",event=>{
+event.preventDefault();
+const item={};
+configs[current].fields.forEach(field=>{
+const input=document.getElementById("field_"+field[0]);
+item[field[0]]=field[2]==="number"?Number(input.value):input.value.trim();
+});
+if(editingIndex===null)data[current].push(item);
+else data[current][editingIndex]=item;
+save();render();
+alert("اطلاعات در مرورگر ذخیره شد.");
+});
+
+document.querySelectorAll("[data-tab]").forEach(button=>{
+button.addEventListener("click",()=>{
+current=button.dataset.tab;
+document.querySelectorAll("[data-tab]").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+render();
+});
+});
+
+document.getElementById("exportBtn").onclick=()=>{
+output.value=JSON.stringify(data[current],null,2);
+};
+
+document.getElementById("copyBtn").onclick=async()=>{
+if(!output.value)output.value=JSON.stringify(data[current],null,2);
+try{
+await navigator.clipboard.writeText(output.value);
+alert("خروجی کپی شد.");
+}catch{
+output.focus();output.select();
+alert("متن انتخاب شد؛ آن را کپی کن.");
+}
+};
+
+document.getElementById("downloadBtn").onclick=()=>{
+const blob=new Blob([JSON.stringify(data[current],null,2)],{type:"application/json;charset=utf-8"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;a.download=configs[current].file;
+a.click();
+URL.revokeObjectURL(url);
+};
+
+render();
+</script>
+</body>
+</html>
